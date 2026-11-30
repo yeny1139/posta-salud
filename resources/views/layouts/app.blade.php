@@ -25,6 +25,7 @@
                 <li><a href="{{ route('pacientes.index') }}">Pacientes</a></li>
                 @if (auth()->user()->tieneRol('administrador'))
                     <li><a href="{{ route('personal-medico.index') }}">Personal médico</a></li>
+                    <li><a href="{{ route('usuarios.index') }}">Usuarios</a></li>
                 @endif
                 <li><a href="#">Citas</a></li>
                 <li><a href="#">Atenciones</a></li>

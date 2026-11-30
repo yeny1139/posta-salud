@@ -3,6 +3,7 @@
 use App\Http\Controllers\PacienteController;
 use App\Http\Controllers\PersonalMedicoController;
 use App\Http\Controllers\SesionController;
+use App\Http\Controllers\UsuarioController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware('guest')->group(function () {
@@ -30,6 +31,10 @@ Route::middleware('auth')->group(function () {
         Route::patch('personal-medico/{personalMedico}/estado',
             [PersonalMedicoController::class, 'cambiarEstado'])
             ->name('personal-medico.estado');
+
+        Route::resource('usuarios', UsuarioController::class)
+            ->parameters(['usuarios' => 'usuario'])
+            ->except(['show']);
     });
 
     // Administrador y recepción
