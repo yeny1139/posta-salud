@@ -65,3 +65,25 @@ Comando: `php artisan migrate:fresh --seed`
 | `admin@posta.test` | `administrador` | `password` |
 | `medico@posta.test` | `personal_medico` | `password` |
 | `recepcion@posta.test` | `recepcion` | `password` |
+
+## Autenticación y roles (Guía 05)
+
+### Cuentas de prueba
+Todas las cuentas iniciales utilizan la contraseña `password`:
+
+| Rol | Correo | Nombre |
+| :--- | :--- | :--- |
+| Administrador | `admin@posta.test` | Administrador |
+| Personal médico | `medico@posta.test` | Dr./Dra. (según seeder) |
+| Recepción | `recepcion@posta.test` | Recepción |
+
+### Matriz de permisos por rol
+
+| Acción | Administrador | Personal médico | Recepción | Requerimiento |
+| :--- | :---: | :---: | :---: | :--- |
+| Iniciar y cerrar sesión | ✓ | ✓ | ✓ | RF01 |
+| Listar y ver pacientes | ✓ | ✓ | ✓ | RF05 |
+| Registrar y editar pacientes | ✓ | ✗ | ✓ | RF04, RF06 |
+| Eliminar pacientes | ✓ | ✗ | ✗ | RF07 |
+| Gestionar personal médico | ✓ | ✗ | ✗ | RF08, RF09 |
+| Gestionar usuarios y roles | ✓ | ✗ | ✗ | RF02 |
