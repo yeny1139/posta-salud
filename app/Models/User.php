@@ -18,6 +18,12 @@ class User extends Authenticatable
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
 
+    public const ROLES = [
+        'administrador'   => 'Administrador',
+        'personal_medico' => 'Personal médico',
+        'recepcion'       => 'Recepción',
+    ];
+
     /**
      * Get the attributes that should be cast.
      *
@@ -29,6 +35,16 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    public function tieneRol(string ...$roles): bool
+    {
+        return in_array($this->rol, $roles, true);
+    }
+
+    public function nombreRol(): string
+    {
+        return self::ROLES[$this->rol] ?? 'Sin rol';
     }
 
     public function personalMedico(): HasOne
