@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\CitaController;
 use App\Http\Controllers\PacienteController;
 use App\Http\Controllers\PersonalMedicoController;
 use App\Http\Controllers\SesionController;
@@ -41,9 +42,17 @@ Route::middleware('auth')->group(function () {
     Route::middleware('rol:administrador,recepcion')->group(function () {
         Route::resource('pacientes', PacienteController::class)
             ->only(['create', 'store', 'edit', 'update']);
+
+        Route::resource('citas', CitaController::class)
+            ->only(['create', 'store', 'edit', 'update']);
     });
 
     // Cualquier usuario con sesión (va al final)
     Route::resource('pacientes', PacienteController::class)
+        ->only(['index', 'show']);
+
+    Route::patch('citas/{cita}/estado',
+        [CitaController::class, 'cambiarEstado'])->name('citas.estado');
+    Route::resource('citas', CitaController::class)
         ->only(['index', 'show']);
 });
