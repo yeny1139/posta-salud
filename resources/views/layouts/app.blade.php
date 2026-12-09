@@ -11,6 +11,10 @@
         .acciones        { display: flex; gap: 1rem; align-items: center; }
         .estado-activo   { background: #e6f2ea; color: #2f7d52; }
         .estado-inactivo { background: #f6e3e3; color: #b3261e; }
+        .est-pendiente   { background: #fbf4e6; color: #8a5a00; }
+        .est-confirmada  { background: #e6f2ea; color: #1f6b45; }
+        .est-atendida    { background: #e3f0f8; color: #2d5b8a; }
+        .est-cancelada   { background: #f6e3e3; color: #b3261e; }
         nav form         { margin: 0; }
         nav button       { margin: 0; padding: 0.35rem 0.9rem; }
     </style>
