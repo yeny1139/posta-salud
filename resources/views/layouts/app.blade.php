@@ -17,6 +17,7 @@
         .est-cancelada   { background: #f6e3e3; color: #b3261e; }
         nav form         { margin: 0; }
         nav button       { margin: 0; padding: 0.35rem 0.9rem; }
+        nav svg          { width: 1.25rem; height: 1.25rem; }
     </style>
 </head>
 <body>

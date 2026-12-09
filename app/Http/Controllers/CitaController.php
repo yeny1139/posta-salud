@@ -56,12 +56,22 @@ class CitaController extends Controller
 
     public function create(Request $request)
     {
-        //
+        $cita = new Cita([
+            'paciente_id'        => $request->query('paciente'),
+            'personal_medico_id' => $request->query('medico'),
+        ]);
+
+        return view('citas.create', $this->datosFormulario(
+            $cita, $request->query('fecha'), $request->query('hora')
+        ));
     }
 
     public function store(StoreCitaRequest $request)
     {
-        //
+        $cita = Cita::create($this->datosDe($request) + ['estado' => 'pendiente']);
+
+        return redirect()->route('citas.show', $cita)
+            ->with('ok', 'Cita programada para el ' . $cita->fecha_hora->format('d/m/Y H:i') . '.');
     }
 
     public function show(Cita $cita)
@@ -78,4 +88,76 @@ class CitaController extends Controller
     {
         //
     }
+
+    private function datosFormulario(Cita $cita, ?string $fecha, ?string $hora): array
+    {
+        return [
+            'cita'      => $cita,
+            'pacientes' => Paciente::orderBy('apellidos')->orderBy('nombres')->get(),
+            'medicos'   => PersonalMedico::activos()->orderBy('apellidos')->get(),
+            'turnos'    => Cita::turnos(),
+            'fecha'     => $fecha,
+            'hora'      => $hora,
+        ];
+    }
+
+    private function datosDe(CitaRequest $request): array
+    {
+        $datos = $request->validated();
+        $inicio = Carbon::parse($datos['fecha_hora']);
+
+        return [
+            'paciente_id'        => $datos['paciente_id'],
+            'personal_medico_id' => $datos['personal_medico_id'],
+            'fecha_hora'         => $inicio,
+            'fecha_hora_fin'     => $inicio->copy()->addMinutes(Cita::DURACION_MINUTOS),
+            'motivo'             => $datos['motivo'],
+        ];
+    }
+    public function create(Request $request) 
+{ 
+    $cita = new Cita([ 
+        'paciente_id'        => $request->query('paciente'), 
+        'personal_medico_id' => $request->query('medico'), 
+    ]); 
+  
+    return view('citas.create', $this->datosFormulario( 
+        $cita, $request->query('fecha'), $request->query('hora'))); 
+} 
+  
+public function store(StoreCitaRequest $request) 
+{ 
+    $cita = Cita::create($this->datosDe($request) + ['estado' => 'pendiente']); 
+  
+    return redirect()->route('citas.show', $cita) 
+        ->with('ok', 'Cita programada para el ' 
+            . $cita->fecha_hora->format('d/m/Y H:i') . '.'); 
+} 
+  
+private function datosFormulario(Cita $cita, ?string $fecha, ?string $hora): array 
+{ 
+    return [ 
+        'cita'      => $cita, 
+        'pacientes' => Paciente::orderBy('apellidos')->orderBy('nombres')->get(), 
+        'medicos'   => PersonalMedico::activos()->orderBy('apellidos')->get(), 
+        'turnos'    => Cita::turnos(), 
+        'fecha'     => $fecha, 
+        'hora'      => $hora, 
+    ]; 
+} 
+  
+// Calcula el fin de la cita: inicio + duración (RN02) 
+private function datosDe(CitaRequest $request): array 
+{ 
+    $datos  = $request->validated(); 
+    $inicio = Carbon::parse($datos['fecha_hora']); 
+  
+    return [ 
+        'paciente_id'        => $datos['paciente_id'], 
+  'personal_medico_id' => $datos['personal_medico_id'], 
+        'fecha_hora'         => $inicio, 
+        'fecha_hora_fin'     => $inicio->copy()->addMinutes(Cita::DURACION_MINUTOS), 
+        'motivo'             => $datos['motivo'], 
+    ]; 
+} 
 }

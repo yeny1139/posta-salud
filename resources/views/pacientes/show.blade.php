@@ -18,6 +18,8 @@
 
         <footer class="acciones">
             @if (auth()->user()->tieneRol('administrador', 'recepcion'))
+                <a href="{{ route('citas.create', ['paciente' => $paciente->id]) }}"
+                   role="button">Programar cita</a>
                 <a href="{{ route('pacientes.edit', $paciente) }}" role="button">Editar datos</a>
             @endif
 
